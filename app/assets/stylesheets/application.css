@@ -1,0 +1,201 @@
+:root {
+  --matrix-bg: #020603;
+  --matrix-surface: rgba(7, 17, 10, 0.88);
+  --matrix-surface-strong: rgba(13, 28, 18, 0.94);
+  --matrix-border: #1f5a31;
+  --matrix-text: #c8ffd8;
+  --matrix-muted: #70b78a;
+  --matrix-accent: #5cff89;
+  --matrix-accent-soft: rgba(92, 255, 137, 0.14);
+  --matrix-shadow: 0 0 28px rgba(92, 255, 137, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(10, 39, 17, 0.5), transparent 38%),
+    linear-gradient(180deg, #010302 0%, #040905 100%);
+  color: var(--matrix-text);
+  font-family:
+    "JetBrains Mono", "Fira Code", "IBM Plex Mono", "SFMono-Regular", monospace;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(92, 255, 137, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(92, 255, 137, 0.04) 1px, transparent 1px);
+  background-size: 100% 26px, 26px 100%;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.55), transparent 92%);
+  pointer-events: none;
+}
+
+a {
+  color: var(--matrix-accent);
+  text-decoration: none;
+}
+
+a:hover {
+  color: #96ffb4;
+}
+
+.matrix-app {
+  position: relative;
+  min-height: 100vh;
+}
+
+.matrix-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.5rem;
+  border-bottom: 1px solid var(--matrix-border);
+  background: rgba(7, 17, 10, 0.9);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.topbar-title,
+.hero-card h1,
+.matrix-panel h2 {
+  margin: 0;
+}
+
+.topbar-links {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  color: var(--matrix-accent);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.matrix-shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 3rem;
+}
+
+.hero-card,
+.matrix-panel {
+  border: 1px solid var(--matrix-border);
+  background: var(--matrix-surface);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--matrix-shadow);
+}
+
+.hero-card {
+  padding: 2rem;
+  border-radius: 20px;
+}
+
+.hero-card h1 {
+  font-size: clamp(2.2rem, 6vw, 4.8rem);
+  line-height: 0.95;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hero-copy {
+  max-width: 52rem;
+  color: var(--matrix-muted);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.5rem;
+}
+
+.matrix-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.3rem;
+  border: 1px solid var(--matrix-border);
+  border-radius: 999px;
+  background: var(--matrix-surface-strong);
+  color: var(--matrix-text);
+  box-shadow: 0 0 18px rgba(92, 255, 137, 0.08);
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.matrix-button:hover {
+  transform: translateY(-1px);
+  border-color: var(--matrix-accent);
+  background: rgba(19, 49, 29, 0.94);
+  color: var(--matrix-text);
+}
+
+.matrix-button-secondary {
+  color: var(--matrix-accent);
+}
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.matrix-panel {
+  padding: 1.25rem;
+  border-radius: 18px;
+}
+
+.matrix-panel p {
+  margin-bottom: 0;
+  color: var(--matrix-muted);
+  line-height: 1.7;
+}
+
+::selection {
+  background: rgba(92, 255, 137, 0.24);
+  color: var(--matrix-text);
+}
+
+@media (max-width: 800px) {
+  .matrix-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .matrix-shell {
+    width: min(100% - 1.5rem, 1120px);
+    padding-top: 1.5rem;
+  }
+
+  .hero-card {
+    padding: 1.4rem;
+  }
+
+  .panel-grid {
+    grid-template-columns: 1fr;
+  }
+}
