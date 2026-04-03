@@ -1,0 +1,21 @@
+services:
+  rails:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      LISTEN_GEM_FORCE_POLLING: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "${APP_PORT:-3002}:3000"
+    command: bundle exec rails server -b 0.0.0.0 -p 3000
+    volumes:
+      - .:/rails
+      - rails_bundle:/usr/local/bundle
+    restart: unless-stopped
+
+volumes:
+  rails_bundle:

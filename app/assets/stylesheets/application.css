@@ -175,6 +175,41 @@ a:hover {
   line-height: 1.7;
 }
 
+.panel-code {
+  margin-top: 1rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--matrix-border);
+  border-radius: 12px;
+  background: var(--matrix-surface-strong);
+  color: var(--matrix-text) !important;
+  word-break: break-all;
+}
+
+.panel-status {
+  margin-top: 1rem;
+  color: var(--matrix-text) !important;
+}
+
+.panel-status-error {
+  color: #ff8f8f !important;
+}
+
+.service-list {
+  margin: 1rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--matrix-muted);
+}
+
+.service-list li + li {
+  margin-top: 0.7rem;
+}
+
+.service-list strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--matrix-accent);
+}
+
 ::selection {
   background: rgba(92, 255, 137, 0.24);
   color: var(--matrix-text);

@@ -15,26 +15,39 @@
 
   <section class="panel-grid">
     <article class="matrix-panel">
-      <h2>Theme Tokens</h2>
+      <h2>Nest API</h2>
       <p>
-        Shared CSS variables define the matrix palette so future Rails pages can
-        reuse the same colors and contrast rules.
+        Rails delegates data and business logic to NestJS. The configured API base URL is:
       </p>
+      <p class="panel-code"><%= @nest_api_url %></p>
+      <% if @api_error.present? %>
+        <p class="panel-status panel-status-error"><%= @api_error %></p>
+      <% else %>
+        <p class="panel-status"><%= @api_status %></p>
+      <% end %>
     </article>
 
     <article class="matrix-panel">
-      <h2>Base Layout</h2>
+      <h2>Service Objects</h2>
       <p>
-        The application layout now includes the atmospheric background and top bar,
-        so new views inherit the style automatically.
+        Use service classes under <code>app/services/nest_api</code> instead of
+        putting API calls inside controllers or views.
       </p>
+      <ul class="service-list">
+        <% @service_summary.each do |service_name, methods| %>
+          <li>
+            <strong><%= service_name.to_s.camelize %></strong>
+            <span><%= methods.join(", ") %></span>
+          </li>
+        <% end %>
+      </ul>
     </article>
 
     <article class="matrix-panel">
-      <h2>Next Step</h2>
+      <h2>Development Flow</h2>
       <p>
-        Build Rails screens and keep using the same panel, button, and text styles
-        to stay visually aligned with the React frontend.
+        Start Rails with Docker, keep Nest running on port 3001, and Rails can
+        consume the same API contract that the React app already uses.
       </p>
     </article>
   </section>
